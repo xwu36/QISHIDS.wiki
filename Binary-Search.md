@@ -227,3 +227,63 @@ Thus, if condition is (!lower_equal_count)
         return l;
     }
 ```
+## 287. Find the Duplicate Number
+https://leetcode.com/problems/find-the-duplicate-number/description/
+
+**Explanation:**
+```
+// 1 2 3 4 4 | 5 6
+// 0 1 2 3 3 | 5 6
+------less than m------ || ------equal to m------ 
+Thus, if condition is (count < m)
+```
+**Code:**
+```
+     int findDuplicate(vector<int>& nums) {
+        int l = 1;
+        int r = nums.size() + 1;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            int count = 0;
+            for(auto num : nums)
+                if(num < m)
+                    count++;
+            if(count < m) l = m + 1;
+            else r = m;
+        }
+        return l - 1;
+    }  
+```
+## 300. Longest Increasing Subsequence
+https://leetcode.com/problems/longest-increasing-subsequence/description/
+
+**Explanation:**
+```
+find the first element which is equal to or greater than target
+Thus, if condition is LIS[m] < num
+```
+**Code:**
+```
+public int lengthOfLIS(int[] nums) {
+        if(nums == null || nums.length == 0) return 0;
+        int n = nums.length;
+        int[] LIS = new int[n];
+        int length = 0;
+        for(int num : nums){
+            int index = equal_greater(LIS, num, length);
+            if(index >= length) length++;
+            LIS[index] = num;
+        }
+        return length;
+    }
+    
+    public int equal_greater(int[] LIS, int num, int r){
+        int l = 0;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(LIS[m] < num) l = m + 1;
+            else r = m;
+        }
+        return l;
+    }  
+```
