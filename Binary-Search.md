@@ -309,3 +309,192 @@ Thus, if condition is (nums[m] < nums[m + 1])
         return l;
     }
 ```
+## 34. Search for a Range
+https://leetcode.com/problems/search-for-a-range/description/
+
+**Code:**
+```
+    public int[] searchRange(int[] nums, int target) {
+        if(nums == null || nums.length == 0) return new int[]{-1, -1};
+        return new int[]{findLeft(nums, target), findRight(nums, target)};
+    }
+    
+    public int findLeft(int[] nums, int target){
+        int l = 0;
+        int r = nums.length;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(nums[m] < target) l = m + 1;
+            else r = m;
+        }
+        return l == nums.length || nums[l] != target ? -1 : l;
+    }
+    
+    public int findRight(int[] nums, int target){
+        int l = 0;
+        int r = nums.length;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(nums[m] <= target) l = m + 1;
+            else r = m;
+        }
+        return l - 1 == -1 || nums[l - 1] != target ? -1 : l - 1;
+    }
+```
+## 209. Minimum Size Subarray Sum
+https://leetcode.com/problems/minimum-size-subarray-sum/description/
+
+**Code:**
+```
+    public int minSubArrayLen(int s, int[] nums) {
+        if(nums == null || nums.length == 0) return 0;
+        int n = nums.length;
+        int[] sum = new int[n + 1];
+        for(int i = 0; i < n; i++)
+            sum[i + 1] = sum[i] + nums[i];
+        if(sum[n] < s) return 0;
+        int len = n;
+        for(int i = 1; i <= n; i++){
+            int tmp = find_greater_equal(sum, s + sum[i - 1]);
+            if(tmp != n + 1 && tmp - i + 1 < len)
+                len = tmp - i + 1;
+        }
+        return len;
+    }
+    
+    int find_greater_equal(int[] nums, int target){
+        int l = 0;
+        int r = nums.length;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(nums[m] < target) l = m + 1;
+            else r = m;
+        }
+        return l;
+    }
+```
+## 34. Search for a Range
+https://leetcode.com/problems/search-for-a-range/description/
+
+**Code:**
+```
+    public int[] searchRange(int[] nums, int target) {
+        if(nums == null || nums.length == 0) return new int[]{-1, -1};
+        return new int[]{findLeft(nums, target), findRight(nums, target)};
+    }
+    
+    public int findLeft(int[] nums, int target){
+        int l = 0;
+        int r = nums.length;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(nums[m] < target) l = m + 1;
+            else r = m;
+        }
+        return l == nums.length || nums[l] != target ? -1 : l;
+    }
+    
+    public int findRight(int[] nums, int target){
+        int l = 0;
+        int r = nums.length;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(nums[m] <= target) l = m + 1;
+            else r = m;
+        }
+        return l - 1 == -1 || nums[l - 1] != target ? -1 : l - 1;
+    }
+```
+## 658. Find K Closest Elements
+https://leetcode.com/problems/find-k-closest-elements/description/
+
+**Code(C++):**
+```
+    vector<int> findClosestElements(vector<int>& arr, int k, int x) {
+        int n = arr.size();
+        int index = find_equal_greater(arr, x, n);
+        int i = index -1, j = index;
+        while (k--) {
+            (i<0 || (j<arr.size() && abs(arr[i] - x) > abs(arr[j] -x) ) )? j++: i--;
+        }
+        return vector<int>(arr.begin()+i+1, arr.begin()+j);
+    }
+    
+    int find_equal_greater(vector<int>& arr, int x, int n){
+        int l = 0;
+        int r = n;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(arr[m] < x) l = m + 1;
+            else r = m;
+        }
+        if(l == n) return n - 1;
+        if(l == 0) return 0;
+        return arr[l] - x <= x - arr[l - 1] ? l : l - 1;
+    }
+```
+## 74. Search a 2D Matrix
+https://leetcode.com/problems/search-a-2d-matrix/description/
+
+**Code:**
+```
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int n = matrix.length;
+        if(n == 0) return false;
+        int m = matrix[0].length;
+        if(m == 0 || matrix[0][0] > target || matrix[n - 1][m - 1] < target) return false;
+        int row = findLowerBound(matrix, target, n);
+        return binarySearch(matrix, target, row, m);
+    }
+    
+    public int findLowerBound(int[][] matrix, int target, int n){
+        int l = 0;
+        int r = n;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(matrix[m][0] <= target)
+                l = m + 1;
+            else
+                r = m;
+        }
+        return l - 1;
+    }
+    
+    public boolean binarySearch(int[][] matrix, int target, int row, int m){
+        int l = 0;
+        int r = m - 1;
+        while(l <= r){
+            int mid = (r - l) / 2 + l;
+            if(matrix[row][mid] == target)
+                return true;
+            else if(matrix[row][mid] < target){
+                l = mid + 1;
+            }else
+                r = mid - 1;
+        }
+        return false;
+    }
+```
+## 300. Longest Increasing Subsequence
+https://leetcode.com/problems/h-index-ii/description/
+
+**Explanation:**
+```
+------less than------ || ------equal to and greater than Target------ 
+citations[m] < n - m
+```
+**Code:**
+```
+    int hIndex(vector<int>& citations) {
+        int n = citations.size();
+        if(n == 0) return 0;
+        int l = 0;
+        int r = n;
+        while(l < r){
+            int m = (r - l) / 2 + l;
+            if(citations[m] < n - m) l = m + 1;
+            else r = m;
+        }
+        return n - l;
+    }
+```
